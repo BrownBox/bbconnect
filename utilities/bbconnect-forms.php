@@ -538,8 +538,8 @@ function bbconnect_gf_addon_launch() {
 			add_filter('gform_field_content', 'bbconnect_field_content', 10, 5);
 			function bbconnect_field_content($content, $field, $value, $lead_id, $form_id) {
 				if ('fileupload' == $field['type']) {
-					$id 			= $field['id'];
-					$multiple_files	= $field['multipleFiles'];
+					$id = $field['id'];
+					$multiple_files = $field['multipleFiles'];
 					$file_urls = $multiple_files ? json_decode($value) : array($value);
 					$preview .= sprintf("<div id='preview_existing_files_%d' data-formid='%d' class='ginput_preview'>", $id, $form_id);
 					if ($file_urls) {

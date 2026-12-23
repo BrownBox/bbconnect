@@ -145,8 +145,9 @@ function bbconnect_textdomain() {
 
 	foreach ($bbconnect_t_strings as $k => $v) {
 		$bbconnect_t_reserves = array('ver', 'url', 'dir', 'slug');
-		if (!in_array($k, $bbconnect_t_reserves))
+		if (!in_array($k, $bbconnect_t_reserves)) {
 			define('BBCONNECT_'.strtoupper($k), $v);
+		}
 	}
 }
 
@@ -165,13 +166,15 @@ function bbconnect_init_register(){
 
 	// DATEPICKER OPTION FOR LOW YEAR
 	$bbconnect_ajax_array['yearLow'] = 5;
-	if (false != get_option('_bbconnect_yearlow'))
+	if (false != get_option('_bbconnect_yearlow')) {
 		$bbconnect_ajax_array['yearLow'] = get_option('_bbconnect_yearlow');
+	}
 
 	// DATEPICKER OPTION FOR HIGH YEAR
 	$bbconnect_ajax_array['yearHigh'] = 10;
-	if (false != get_option('_bbconnect_yearhigh'))
+	if (false != get_option('_bbconnect_yearhigh')) {
 		$bbconnect_ajax_array['yearHigh'] = get_option('_bbconnect_yearhigh');
+	}
 
 	wp_register_script('bbconnectJS', BBCONNECT_URL.'assets/j/bbconnect.js', array('jquery'), BBCONNECT_VER, false);
 	wp_localize_script('bbconnectJS', 'bbconnectAjax', $bbconnect_ajax_array);
@@ -293,8 +296,9 @@ function bbconnect_admin_globals() {
 
 	// PASS A VALUE IF FIREFOX IS DETECTED
 	$user_agent = $_SERVER['HTTP_USER_AGENT'];
-	if (preg_match('/Firefox/i', $user_agent))
+	if (preg_match('/Firefox/i', $user_agent)) {
 		$admin_ajax_array['firefox'] = true;
+	}
 
 	// LOCALIZE THE ADMIN SCRIPT
 	wp_localize_script('bbconnectAdminJS', 'bbconnectAdminAjax', $admin_ajax_array);
