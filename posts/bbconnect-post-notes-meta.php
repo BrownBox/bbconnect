@@ -27,7 +27,7 @@ function note_metabox_save($post_id) {
 	if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
 		return;
 	}
-	if (!wp_verify_nonce($_POST['note_metabox_content_nonce'], plugin_basename(__FILE__))) {
+	if (!isset($_POST['note_metabox_content_nonce']) || !wp_verify_nonce($_POST['note_metabox_content_nonce'], plugin_basename(__FILE__))) {
 		return;
 	}
 	if ('page' == $_POST['post_type'] && (!current_user_can('edit_page', $post_id) || !current_user_can('edit_post', $post_id))) {

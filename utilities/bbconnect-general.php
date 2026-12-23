@@ -460,13 +460,13 @@ function bbconnect_insert_rows($wp_table_name, array $row_arrays) {
 				if (isset($place_holders[$count])) {
 					$place_holders[$count] .= ", '%d'";
 				} else {
-					$place_holders[$count] .= "( '%d'";
+					$place_holders[$count] = "( '%d'";
 				}
 			} else {
 				if (isset($place_holders[$count])) {
 					$place_holders[$count] .= ", '%s'";
 				} else {
-					$place_holders[$count] .= "( '%s'";
+					$place_holders[$count] = "( '%s'";
 				}
 			}
 		}

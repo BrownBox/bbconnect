@@ -2,7 +2,9 @@
 /*
 Plugin Name: Connexions
 Description: A CRM framework for Wordpress
-Version: 2.8.25
+Version: 2.8.26
+Requires at least: 3.6
+Requires PHP: 7.4
 Author: Brown Box and Spark Web Solutions
 Author URI: https://sparkweb.com.au/
 Text Domain: bbconnect
@@ -36,7 +38,7 @@ if (!function_exists('add_action')) {
 	exit;
 }
 
-define('BBCONNECT_VER', '2.8.25');
+define('BBCONNECT_VER', '2.8.26');
 define('BBCONNECT_URL', plugin_dir_url(__FILE__));
 define('BBCONNECT_DIR', plugin_dir_path(__FILE__));
 define('BBCONNECT_SLUG', plugin_basename(__FILE__));

@@ -13,6 +13,7 @@ function bbconnect_gf_addon_launch() {
 	 */
 	function bbconnect_populate_form_with_user_details($form) {
 		if (rgar($form, 'bbconnect_no_prerender') != 'true') {
+			$user = null;
 			if (is_admin() && isset($_GET['user_id'])) { // If we're in WP Admin and have a user ID in querystring let's start there
 				$user = get_user_by('id', (int)$_GET['user_id']);
 			} elseif (is_user_logged_in()) {

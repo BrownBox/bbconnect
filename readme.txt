@@ -47,6 +47,11 @@ Connexions will expand your understanding of user behaviour and allow you to bet
 5. Go to **Connexions Options > Manage Fields** to add fields and modify the new layout
 
 == Changelog ==
+= 2.8.26 =
+* Fix a PHP warning for every row when the activity log saves several rows at once
+* Fix PHP warnings in the activity log for form entries from deleted users or with no user
+* Fix PHP warnings when prefilling forms, and when saving posts other than notes and saved searches
+
 = 2.8.25 =
 * Fix the hourly activity log update stopping at a form entry whose submitter could not be created
 * Shorten the nicename of contacts created from form submissions so long names no longer stop the contact being created

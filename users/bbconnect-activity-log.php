@@ -359,7 +359,9 @@ function bbconnect_update_activity_log() {
 				if (!isset($forms[$entry['form_id']])) {
 					$forms[$entry['form_id']] = GFAPI::get_form($entry['form_id']);
 				}
-				$user_name = !empty($entry['created_by']) ? $userlist[$entry['created_by']]->display_name : 'Anonymous User';
+				// A deleted user is false in $userlist, so it reads as anonymous
+				$creator = !empty($entry['created_by']) && $userlist[$entry['created_by']] ? $userlist[$entry['created_by']] : null;
+				$user_name = $creator ? $creator->display_name : 'Anonymous User';
 				$agent_details = '';
 				$agent = null;
 				if (!empty($entry['agent_id']) && $entry['agent_id'] != $entry['created_by']) {
@@ -369,7 +371,7 @@ function bbconnect_update_activity_log() {
 					$agent = $userlist[$entry['agent_id']];
 					$agent_details = ' (Submitted by '.$userlist[$entry['agent_id']]->display_name.')';
 				} else {
-					$agent = $userlist[$entry['created_by']];
+					$agent = $creator;
 				}
 				$activity_type = 'form';
 				foreach ($forms[$entry['form_id']]['fields'] as $field) {
@@ -504,10 +506,11 @@ add_filter('bbconnect_form_activity_details', 'bbconnect_form_activity_details',
 function bbconnect_form_activity_details($activity, $form, $entry, $agent) {
 	switch ($form['id']) {
 		case bbconnect_get_send_email_form():
+			$agent_name = $agent ? $agent->display_name : 'Anonymous User';
 			if (!empty($entry[10])) { // To: Number
-				$activity['title'] = 'SMS sent by '.$agent->display_name;
+				$activity['title'] = 'SMS sent by '.$agent_name;
 			} else {
-				$activity['title'] = 'Email sent by '.$agent->display_name.': "'.$entry[4].'"'; // Subject
+				$activity['title'] = 'Email sent by '.$agent_name.': "'.$entry[4].'"'; // Subject
 			}
 			$activity['details'] = $entry[5].'<br>'.$activity['details']; // Message
 			break;
